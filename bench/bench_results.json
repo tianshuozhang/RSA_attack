@@ -1,0 +1,218 @@
+[
+ {
+  "bits": 256,
+  "frac": 0.6,
+  "seed": 1,
+  "ok": true,
+  "m": 4,
+  "time": 0.42
+ },
+ {
+  "bits": 256,
+  "frac": 0.6,
+  "seed": 2,
+  "ok": true,
+  "m": 4,
+  "time": 0.01
+ },
+ {
+  "bits": 256,
+  "frac": 0.6,
+  "seed": 3,
+  "ok": true,
+  "m": 4,
+  "time": 0.01
+ },
+ {
+  "bits": 256,
+  "frac": 0.55,
+  "seed": 1,
+  "ok": true,
+  "m": 6,
+  "time": 0.08
+ },
+ {
+  "bits": 256,
+  "frac": 0.55,
+  "seed": 2,
+  "ok": true,
+  "m": 6,
+  "time": 0.08
+ },
+ {
+  "bits": 256,
+  "frac": 0.55,
+  "seed": 3,
+  "ok": true,
+  "m": 6,
+  "time": 0.15
+ },
+ {
+  "bits": 256,
+  "frac": 0.52,
+  "seed": 1,
+  "ok": true,
+  "m": 14,
+  "time": 3.9
+ },
+ {
+  "bits": 256,
+  "frac": 0.52,
+  "seed": 2,
+  "ok": true,
+  "m": 16,
+  "time": 6.87
+ },
+ {
+  "bits": 256,
+  "frac": 0.52,
+  "seed": 3,
+  "ok": false,
+  "m": null,
+  "time": 10.94
+ },
+ {
+  "bits": 512,
+  "frac": 0.6,
+  "seed": 1,
+  "ok": true,
+  "m": 4,
+  "time": 0.01
+ },
+ {
+  "bits": 512,
+  "frac": 0.6,
+  "seed": 2,
+  "ok": true,
+  "m": 4,
+  "time": 0.01
+ },
+ {
+  "bits": 512,
+  "frac": 0.6,
+  "seed": 3,
+  "ok": true,
+  "m": 4,
+  "time": 0.01
+ },
+ {
+  "bits": 512,
+  "frac": 0.55,
+  "seed": 1,
+  "ok": true,
+  "m": 6,
+  "time": 0.1
+ },
+ {
+  "bits": 512,
+  "frac": 0.55,
+  "seed": 2,
+  "ok": true,
+  "m": 6,
+  "time": 0.13
+ },
+ {
+  "bits": 512,
+  "frac": 0.55,
+  "seed": 3,
+  "ok": true,
+  "m": 6,
+  "time": 0.09
+ },
+ {
+  "bits": 512,
+  "frac": 0.52,
+  "seed": 1,
+  "ok": true,
+  "m": 14,
+  "time": 6.09
+ },
+ {
+  "bits": 512,
+  "frac": 0.52,
+  "seed": 2,
+  "ok": true,
+  "m": 14,
+  "time": 6.19
+ },
+ {
+  "bits": 512,
+  "frac": 0.52,
+  "seed": 3,
+  "ok": true,
+  "m": 12,
+  "time": 2.77
+ },
+ {
+  "bits": 1024,
+  "frac": 0.6,
+  "seed": 1,
+  "ok": true,
+  "m": 4,
+  "time": 0.01
+ },
+ {
+  "bits": 1024,
+  "frac": 0.6,
+  "seed": 2,
+  "ok": true,
+  "m": 4,
+  "time": 0.02
+ },
+ {
+  "bits": 1024,
+  "frac": 0.6,
+  "seed": 3,
+  "ok": true,
+  "m": 4,
+  "time": 0.01
+ },
+ {
+  "bits": 1024,
+  "frac": 0.55,
+  "seed": 1,
+  "ok": true,
+  "m": 6,
+  "time": 0.13
+ },
+ {
+  "bits": 1024,
+  "frac": 0.55,
+  "seed": 2,
+  "ok": true,
+  "m": 6,
+  "time": 0.13
+ },
+ {
+  "bits": 1024,
+  "frac": 0.55,
+  "seed": 3,
+  "ok": true,
+  "m": 6,
+  "time": 0.13
+ },
+ {
+  "bits": 1024,
+  "frac": 0.52,
+  "seed": 1,
+  "ok": true,
+  "m": 14,
+  "time": 13.25
+ },
+ {
+  "bits": 1024,
+  "frac": 0.52,
+  "seed": 2,
+  "ok": true,
+  "m": 14,
+  "time": 13.34
+ },
+ {
+  "bits": 1024,
+  "frac": 0.52,
+  "seed": 3,
+  "ok": true,
+  "m": 14,
+  "time": 11.52
+ }
+]
