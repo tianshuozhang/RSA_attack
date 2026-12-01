@@ -1,0 +1,86 @@
+[
+ {
+  "bits": 512,
+  "leak": 0.6,
+  "seed": 1,
+  "ok": true,
+  "time": 0.01
+ },
+ {
+  "bits": 512,
+  "leak": 0.6,
+  "seed": 2,
+  "ok": true,
+  "time": 0.01
+ },
+ {
+  "bits": 512,
+  "leak": 0.6,
+  "seed": 3,
+  "ok": true,
+  "time": 0.01
+ },
+ {
+  "bits": 512,
+  "leak": 0.5,
+  "seed": 1,
+  "ok": true,
+  "time": 0.16
+ },
+ {
+  "bits": 512,
+  "leak": 0.5,
+  "seed": 2,
+  "ok": true,
+  "time": 0.09
+ },
+ {
+  "bits": 512,
+  "leak": 0.5,
+  "seed": 3,
+  "ok": true,
+  "time": 0.1
+ },
+ {
+  "bits": 1024,
+  "leak": 0.6,
+  "seed": 1,
+  "ok": true,
+  "time": 0.01
+ },
+ {
+  "bits": 1024,
+  "leak": 0.6,
+  "seed": 2,
+  "ok": true,
+  "time": 0.01
+ },
+ {
+  "bits": 1024,
+  "leak": 0.6,
+  "seed": 3,
+  "ok": true,
+  "time": 0.01
+ },
+ {
+  "bits": 1024,
+  "leak": 0.5,
+  "seed": 1,
+  "ok": false,
+  "time": 90.19
+ },
+ {
+  "bits": 1024,
+  "leak": 0.5,
+  "seed": 2,
+  "ok": true,
+  "time": 1.41
+ },
+ {
+  "bits": 1024,
+  "leak": 0.5,
+  "seed": 3,
+  "ok": true,
+  "time": 0.25
+ }
+]
