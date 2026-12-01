@@ -38,6 +38,8 @@ def pke_msb(N: int, e: int, d0: int, t: int, max_candidates: int = 1 << 22):
     """
     已知 d 的 MSB: d = d0 + r, 0 <= r < 2^t (d0 低 t 位为零)。
     小 e (3,5,17,...)。返回 (p, q) 或 (None, None)。
+    【2026-12-01 修正】e=65537 同样支持（t<=22 实测 0.1s 成功, 见 ernst.py）——
+    实际限制是 t 的位数（候选数 ~ 2^t·e/k 与 s 区间的交）而非 e 本身。
     可行性: 候选数 ≈ min(2^t, 2^{n/2})/k — t ≲ 22 位时秒级。
     """
     N, e, d0, t = int(N), int(e), int(d0), int(t)
