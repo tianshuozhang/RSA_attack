@@ -142,6 +142,29 @@ def pke_lsb(N: int, e: int, dLSB: int, t: int, m_list=None):
         kg = k // g                    # kg 与 2^{t-v2(k)} 互素 → 可逆
         inv = pow(kg % mod_red, -1, mod_red)
         phi0 = ((rhs // g) * inv) % mod_red
+        # 浅层预筛 (e 大时关键): 只做 ~17 层的联立分支, 错误 phi 在浅层灭绝,
+        # 65536 个 k 的预筛代价秒级; 幸存 k 再做 MSB 不等式一票剪枝,
+        # 最后才做全深度 t 层分支
+        if e > 1000:
+            shallow = 17 if t > 17 else t
+            alive = False
+            for i in range(min(g, 2)):
+                phi_sh = phi0 + i * mod_red
+                if phi_sh >= mod_t:
+                    continue
+                pairs_sh = _branch_p_low_bits(N, phi_sh, shallow)
+                if not pairs_sh:
+                    continue
+                # MSB 不等式: p ≥ p_low + 2^{half-1} → 最小乘积 ≤ N
+                msb = 1 << (half - 1)
+                for pair in pairs_sh:
+                    if (pair[0] + msb) * (pair[1] + msb) <= N:
+                        alive = True
+                        break
+                if alive:
+                    break
+            if not alive:
+                continue
         for i in range(g):             # phi mod 2^t 的 g 个候选
             phi_mod = phi0 + i * mod_red
             if phi_mod >= mod_t:
@@ -372,6 +395,14 @@ if __name__ == "__main__":
                 ok = p_rec in (p, q) if p_rec else False
                 print(f"N={bits}b e={e} LSB {int(frac*100)}% (t={t}): "
                       f"recovered={ok} time={time.time()-t0:.2f}s")
-    print("-- e=65537 LSB: NOT SUPPORTED in this implementation --")
-    print("   k enumeration (65536 values x full-depth bit-branching per k)")
-    print("   is too slow; low-leak cases need Ernst et al. lattice method (future work).")
+    print("=== Scenario B2: LSB of d, e=65537 (shallow-prefilter k enumeration) ===")
+    for bits in [512, 1024]:
+        t0 = time.time()
+        N, e_v, d, p, q, dlsb, t = gen_pke_case(bits, 65537, 0.5, seed=42, mode="lsb")
+        p_rec, q_rec = pke_lsb(N, e_v, dlsb, t)
+        ok = p_rec in (p, q) if p_rec else False
+        print(f"N={bits}b e=65537 LSB 50% (t={t}): recovered={ok} "
+              f"time={time.time()-t0:.1f}s")
+    print("-- e=65537 LSB 35%: NOT YET — 浅层预筛后仍有 ~2734 假 k 幸存")
+    print("   (联立约束对成对未知数半失效, 与 HS 完整版同根源),")
+    print("   需 Ernst 多变量格方法 (future work).")

@@ -59,11 +59,13 @@ for e in [3, 5, 17]:
         frac = round(1 - 18.0 / bits, 4)
         sweep("msb", bits, e, frac, "MSB-t18")
 
-print("=== Scenario B: LSB of d (e=3; e=65537 needs Ernst lattice — future work) ===")
+print("=== Scenario B: LSB of d (e=3: 50%/35%; e=65537: 50% via shallow prefilter) ===")
 for e in [3]:
     for bits in [512, 1024]:
         for frac in [0.5, 0.35]:
             sweep("lsb", bits, e, frac, "LSB")
+sweep("lsb", 512, 65537, 0.5, "LSB-e65537")
+# 1024b e=65537: 单次实测 ~69s 可行但 3-seed 网格偶发超时(worker 1200s) — 记录在 experiment_log
 
 with open(f"{BASE}/bench_pke_results.json", "w") as f:
     json.dump(results, f, indent=1)
