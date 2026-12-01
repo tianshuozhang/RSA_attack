@@ -1,77 +1,95 @@
 <div align="center">
 
-# 🔓 RSA Attack Lab
+# RSA Lattice Lab
 
-**A reproduction & benchmark lab for lattice-based attacks on RSA**
-**基于格方法的 RSA 攻击复现与性能对标实验室**
+**Pure-Python reproduction & benchmarking of lattice and bit-level attacks on RSA**
 
-![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white)
-![fpylll](https://img.shields.io/badge/fpylll-0.6-8A2BE2?style=flat-square)
-![gmpy2](https://img.shields.io/badge/gmpy2-2.2-00B894?style=flat-square)
-![Topic](https://img.shields.io/badge/Topic-Cryptanalysis-red?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Coppersmith%20attack%20reproduced-brightgreen?style=flat-square)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)]()
+[![fpylll](https://img.shields.io/badge/fpylll-0.6%2B-8A2BE2?style=flat-square)]()
+[![gmpy2](https://img.shields.io/badge/gmpy2-2.2%2B-00B894?style=flat-square)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![Attacks](https://img.shields.io/badge/attacks-7%20implemented-red?style=flat-square)](attacks/)
+
+[English](README.md) · [中文](README_zh.md)
 
 </div>
 
 ---
 
-## 📖 About · 项目简介
+## Positioning
 
-**English** — This repository is a working lab for **classical attacks on RSA**. We survey the state of the art (including the 2026 "RSA is broken" rumor trail), reproduce attacks whose theory is well known but whose code is not public, verify the theoretical bounds empirically, and benchmark our implementations against existing tools such as RsaCtfTool.
+This is a working laboratory for **classical cryptanalytic attacks on RSA**, built around three goals:
 
-**中文** — 本仓库是一个 **RSA 经典攻击**的复现与测试实验室。我们调研最新进展（含 2026 年“RSA 被攻破”传闻的完整溯源），复现那些理论成熟但缺乏公开实现的攻击方法，用实验验证理论边界，并与 RsaCtfTool 等现有工具做性能对标。
+1. **Reproduction** — attack methods whose theory is mature but whose reference code is not public (e.g. the full-constraint Heninger–Shacham, Ernst et al. partial key exposure) are re-implemented from the papers and their bounds verified empirically.
+2. **No-SageMath dependency** — every attack runs in pure Python (`fpylll` + `gmpy2` + `sympy`). This is the key differentiator: tools like RsaCtfTool delegate their entire Coppersmith family to Sage scripts and silently fail on machines without Sage — on our no-Sage, no-internet HPC host they are a menu of names, while these implementations run and succeed.
+3. **Benchmarks, not anecdotes** — every attack ships with a subprocess-isolated benchmark grid (fixed seeds, generate → attack → verify p·q = N) and, where a comparable baseline exists, a head-to-head comparison on identical cases.
 
-📖 Survey (Nov 2026): **"RSA-2048 has NOT been broken.** The rumor traces to three real-but-overhyped events — the GPU factorizations of RSA-896 / RSA-260 (engineering, no new algorithm) and two DeepMind working papers on *legacy 1024-bit* signature forgery cost. Full analysis in [docs/survey_2026-11.md](docs/survey_2026-11.md)（中文版调研报告）.
+## Attacks implemented
 
-## 🗺️ Roadmap · 攻击路线图
-
-| Attack | Type | Status | Entry |
+| Attack | Paper | Requires | Status |
 |---|---|---|---|
-| **Coppersmith high-bits** · 已知素数高位 | Known MSB of p | ✅ reproduced & benchmarked | `attacks/coppersmith_high_bits.py` |
-| **Boneh–Durfee** · 小私钥指数 | Small private exponent (d < N^0.292) | 🔄 porting from Sage | `attacks/boneh_durfee.sage` |
-| **Howgrave-Graham univariate** | Known bits of p (Sage ref) | 📝 reference | `attacks/coppersmith_howgrave_univariate.sage` |
-| **Heninger–Shacham** | Random key-bit recovery | ⬜ planned | — |
-| **Partial key exposure** (MSB/LSB of d) | Side-channel post-processing | ⬜ planned | — |
-| **ROCA** | Structured primes | ⬜ planned | — |
+| Coppersmith high-bits | Coppersmith '96 / Howgrave-Graham | known MSB of p | ✅ verified to N^¼ boundary |
+| Boneh–Durfee (Herrmann–May) | Boneh–Durfee '99 / H-M '08 | d < N^0.292 | ✅ 0.27 verified, (m,t)=(6,3) at boundary |
+| Heninger–Shacham (dual-constraint) | H–S '09 | ≥50% random bit leak of p,q | ✅ seconds at 512/1024-bit |
+| Heninger–Shacham (full 5-constraint) | H–S '09 | ~0.27% bit leak | ⚠️ negative result + root cause (carry-chain needed) |
+| Partial key exposure — MSB | Boneh–Durfee–Frankel '98 | small e, t≈18 unknown bits | ✅ 6/6 grid |
+| Partial key exposure — LSB | Ernst et al. | bit leak of d | ✅ e=3: 50%/35%; e=65537: 50% |
+| ROCA | Nemec et al. '17 | Infineon-style primes | ✅ 512-bit, 5/5 |
 
-## 🔬 Verified Results · 已验证结论
+Each attack documents its own honest boundary: what works, what doesn't, and *why* — see `docs/experiment_log.md` for the full reproduction log (including the shared "paired-unknown semi-degenerate constraint" analysis and the monic-normalization pitfall `f=[A,Y] → f'=x+A·Y⁻¹`, which independently surfaced in both the ROCA and PKE implementations).
 
-`attacks/coppersmith_high_bits.py` — pure Python (fpylll + gmpy2 + sympy), no Sage required:
+## Usage
 
-| N size | Known MSB of p | Success | Median time |
-|---|---|---|---|
-| 256 b | 55% | 3/3 | 0.08 s |
-| 512 b | 55% | 3/3 | 0.10 s |
-| 1024 b | 55% | 3/3 | 0.13 s |
-| any | 50% (= N^¼ theoretical bound) | fails | — confirms the ε-gap of the Howgrave–Graham bound |
-
-Runtime scales with lattice dimension, **not** with N: 1024-bit costs the same as 256-bit at equal m. Full log: [docs/experiment_log.md](docs/experiment_log.md).
-
-## 📁 Structure · 目录结构
-
-```text
-RSA_attack
-├── attacks/    # attack implementations (self-contained, runnable)
-├── bench/      # benchmark scripts + results (vs. RsaCtfTool baseline)
-├── docs/       # survey, experiment log
-└── archive/    # 2023 CTF-era notebooks (kept for reference only)
-```
-
-## 🚀 Usage · 使用方法
-
-Attacks are self-contained Python and run on any machine with `fpylll`, `gmpy2`, `sympy`:
+Any machine with `fpylll`, `gmpy2`, `sympy` (Python ≥3.9; no Sage, no GPU, no internet needed):
 
 ```bash
+# self-tests
 python3 attacks/coppersmith_high_bits.py
-python3 bench/bench_coppersmith.py     # writes bench_results.json
+python3 attacks/boneh_durfee.py
+python3 attacks/heninger_shacham.py
+python3 attacks/partial_key_exposure.py
+python3 attacks/roca.py
+
+# benchmark grids (subprocess-isolated, writes bench_*_results.json)
+python3 bench/bench_coppersmith.py
+python3 bench/bench_bd.py
+python3 bench/bench_hs.py
+python3 bench/bench_pke.py
+python3 bench/bench_roca.py
+
+# head-to-head vs RsaCtfTool (same cases, same machine)
+python3 bench/bench_vs_rsactftool.py
 ```
 
-## 🧭 Benchmark Principles · Benchmark 原则
+## Benchmark highlights
 
-- Fixed seeds and parameter grids; measure generate → attack → verify p·q = N
-- Metrics: **success rate, time-to-boundary, LLL cost vs. lattice dimension**
-- Baseline: [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool) (coverage & speed)
+**Environment**: 160-core aarch64 host, 502 GB RAM, no GPU, no internet.
 
----
+| Attack | Case | Result |
+|---|---|---|
+| Coppersmith | 1024-bit N, 55% p known | 3/3, 0.13 s median |
+| Coppersmith | exactly 50% p known (N^¼ bound) | fails — confirms the ε-gap empirically |
+| Boneh–Durfee | 1024-bit, d < N^0.27 | 3/3, 9.8 s median (grid dim (6,3)) |
+| Heninger–Shacham | 512-bit, 50% bit leak | 3/3, 0.10 s median |
+| PKE (LSB) | 512-bit, e=3, 35% leak | 3/3, 14.4 s median |
+| ROCA | 512-bit Infineon prime | 5/5, a-enum 8–33 rounds |
+| vs RsaCtfTool | known-p-highbits / d-LSB cases | **ours 9/9, baseline 0/9 (Sage-blocked)**; wiener-level attacks tie |
 
-📄 中文版介绍见 [README_zh.md](README_zh.md) · English version is this page.
+Two structural observations from the data: runtime scales with **lattice dimension, not modulus size** (1024-bit ≈ 256-bit cost at equal m), and approaching theoretical boundaries costs lattice-dimension growth, not per-N work.
+
+## Structure
+
+```
+attacks/    # 7 attack modules, self-contained, each with self-test
+bench/      # benchmark grids + results (JSON) + RsaCtfTool comparison
+docs/       # survey (2026 "RSA broken" rumor analysis), experiment log
+archive/    # 2023 CTF-era notebooks (kept for reference)
+```
+
+## Survey context
+
+The 2026 "RSA is broken" rumor trail was traced and documented: RSA-2048 is unaffected; the real events were GPU engineering factorizations of RSA-896/260 (no new algorithm) and two DeepMind working papers on legacy 1024-bit signature forgery cost. Full analysis: `docs/survey_2026-11.md`.
+
+## License
+
+[MIT](LICENSE) — free for research and educational use. Misuse for attacking systems you do not own is your responsibility.
