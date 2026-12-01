@@ -1,0 +1,47 @@
+[
+ {
+  "bits": 512,
+  "seed": 1,
+  "ok": true,
+  "a_true": 17,
+  "a_found": 17,
+  "lll_rounds": 18,
+  "time": 86.32
+ },
+ {
+  "bits": 512,
+  "seed": 2,
+  "ok": true,
+  "a_true": 7,
+  "a_found": 7,
+  "lll_rounds": 8,
+  "time": 36.32
+ },
+ {
+  "bits": 512,
+  "seed": 3,
+  "ok": true,
+  "a_true": 30,
+  "a_found": 30,
+  "lll_rounds": 31,
+  "time": 160.41
+ },
+ {
+  "bits": 512,
+  "seed": 4,
+  "ok": true,
+  "a_true": 30,
+  "a_found": 30,
+  "lll_rounds": 31,
+  "time": 146.54
+ },
+ {
+  "bits": 512,
+  "seed": 5,
+  "ok": true,
+  "a_true": 32,
+  "a_found": 32,
+  "lll_rounds": 33,
+  "time": 162.89
+ }
+]
