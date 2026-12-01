@@ -107,3 +107,21 @@
 - 512-bit ROCA 模数 5/5 成功；a 枚举次数 = 真实 a+1（17/7/30/30/32），每轮 ~5s，总 36-163s。
 - **坑 1**: 首一化（同上，子代理独立发现同一条对角项退化规律）。
 - **坑 2**: 测试用例生成器不能用 next_prime（破坏 p ≡ 65537^a mod M 结构被剪枝误杀），必须 k 重试直到 k·M+c 本身为素数。
+
+## 2026-12-01 (续): RsaCtfTool baseline 对标
+
+**环境**: NCS 无 SageMath。RsaCtfTool（master, zip 部署）+ z3 wheel（manylinux_2_38 不兼容 glibc 2.34——SAGE 依赖攻击之外的 z3 攻击也暂不可用，未影响本次对标的三类攻击）。其依赖（cryptography/requests/tqdm 等）经内部镜像装齐，内置自测 65/68 通过（3 个 sage 相关失败）。
+
+### 相同用例、相同机器对比（3 seeds/组）
+
+| 场景 | 我方 | RsaCtfTool | 备注 |
+|---|---|---|---|
+| 已知 p 高位 55%（512/1024b）| **6/6, 0.44-0.51s** | 0/6, 0.24s | baseline partial_p **SAGE-BLOCKED**（无 sage 二进制直接放弃）|
+| 小 d（512b, d<N^0.2）| 3/3, 0.42s | 3/3, 0.26s | baseline 用 wiener（界 0.25）；我方 BD 覆盖到 0.292 |
+| 已知 d 低位 50%（512b, e=3）| **3/3, 0.01-0.05s** | 0/3, 0.2s | baseline partial_d 同样 SAGE-BLOCKED |
+
+### 结论
+
+1. **核心格攻击上我方全面胜出**：RsaCtfTool 的 Coppersmith 族（partial_p/partial_d/boneh_durfee 等）全部把实际计算委托给 SageMath 脚本——无 Sage 环境下它只是攻击名目清单，不能实际执行。我方纯 Python（fpylll）实现在同机器同用例上全部成功。
+2. 无 sage 依赖的攻击（wiener、fermat、pollard 族等）baseline 工作正常，wiener 与我方 BD 打平（其 0.26s vs 我方 0.4s 均可用），但 wiener 只覆盖 d<N^0.25，我方 BD 到 0.292。
+3. RsaCtfTool 的定位是 CTF 工具聚合（68 攻击名目 + factordb 在线查询），本仓库定位是论文级复现 + 纯 Python 可移植实现——**差异化明确：在无 Sage/无外网的生产 HPC 环境，本仓库的攻击是可用的那部分**。

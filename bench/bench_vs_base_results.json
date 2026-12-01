@@ -1,0 +1,122 @@
+[
+ {
+  "kind": "highbits",
+  "bits": 512,
+  "seed": 1,
+  "ours_ok": true,
+  "ours_time": 0.46,
+  "base_ok": false,
+  "base_time": 0.24,
+  "base_sage_blocked": true
+ },
+ {
+  "kind": "highbits",
+  "bits": 512,
+  "seed": 2,
+  "ours_ok": true,
+  "ours_time": 0.43,
+  "base_ok": false,
+  "base_time": 0.24,
+  "base_sage_blocked": true
+ },
+ {
+  "kind": "highbits",
+  "bits": 512,
+  "seed": 3,
+  "ours_ok": true,
+  "ours_time": 0.44,
+  "base_ok": false,
+  "base_time": 0.24,
+  "base_sage_blocked": true
+ },
+ {
+  "kind": "highbits",
+  "bits": 1024,
+  "seed": 1,
+  "ours_ok": true,
+  "ours_time": 0.49,
+  "base_ok": false,
+  "base_time": 0.24,
+  "base_sage_blocked": true
+ },
+ {
+  "kind": "highbits",
+  "bits": 1024,
+  "seed": 2,
+  "ours_ok": true,
+  "ours_time": 0.5,
+  "base_ok": false,
+  "base_time": 0.27,
+  "base_sage_blocked": true
+ },
+ {
+  "kind": "highbits",
+  "bits": 1024,
+  "seed": 3,
+  "ours_ok": true,
+  "ours_time": 0.51,
+  "base_ok": false,
+  "base_time": 0.24,
+  "base_sage_blocked": true
+ },
+ {
+  "kind": "smalld",
+  "bits": 512,
+  "seed": 1,
+  "ours_ok": true,
+  "ours_time": 0.42,
+  "base_ok": true,
+  "base_time": 0.25,
+  "base_sage_blocked": false
+ },
+ {
+  "kind": "smalld",
+  "bits": 512,
+  "seed": 2,
+  "ours_ok": true,
+  "ours_time": 0.4,
+  "base_ok": true,
+  "base_time": 0.27,
+  "base_sage_blocked": false
+ },
+ {
+  "kind": "smalld",
+  "bits": 512,
+  "seed": 3,
+  "ours_ok": true,
+  "ours_time": 0.4,
+  "base_ok": true,
+  "base_time": 0.26,
+  "base_sage_blocked": false
+ },
+ {
+  "kind": "lsb_d",
+  "bits": 512,
+  "seed": 1,
+  "ours_ok": true,
+  "ours_time": 0.02,
+  "base_ok": false,
+  "base_time": 0.2,
+  "base_sage_blocked": false
+ },
+ {
+  "kind": "lsb_d",
+  "bits": 512,
+  "seed": 2,
+  "ours_ok": true,
+  "ours_time": 0.01,
+  "base_ok": false,
+  "base_time": 0.2,
+  "base_sage_blocked": false
+ },
+ {
+  "kind": "lsb_d",
+  "bits": 512,
+  "seed": 3,
+  "ours_ok": true,
+  "ours_time": 0.05,
+  "base_ok": false,
+  "base_time": 0.2,
+  "base_sage_blocked": false
+ }
+]
