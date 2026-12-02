@@ -1,5 +1,15 @@
 # 实验日志
 
+## 统一测试环境（所有 benchmark 数据的运行配置）
+
+- CPU: 海思鲲鹏 920 (aarch64), 2 路 × 80 核, 最高 2.9 GHz（单进程单线程计时，未并行化）
+- 内存: 502 GB
+- OS: Huawei Cloud EulerOS 2.0 (aarch64), glibc 2.34
+- Python 3.9.9 + gmpy2 2.2.2 + fpylll 0.6.4 + sympy 1.14.0
+- 网络: 无（离线）
+
+---
+
 ## 2026-11-30: Coppersmith high-bits 攻击复现（首个可跑实现）
 
 **实现**: `attacks/coppersmith_high_bits.py`（纯 Python: fpylll LLL + sympy ground_roots + 二分兜底，无 Sage 依赖）

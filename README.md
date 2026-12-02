@@ -65,7 +65,17 @@ python3 bench/bench_roca.py
 
 ## Benchmark highlights
 
-**Environment**: 160-core aarch64 host, 502 GB RAM, no GPU, no internet.
+**Test environment** (all timings below were measured on this exact configuration):
+
+| Item | Value |
+|---|---|
+| CPU | HiSilicon Kunpeng 920 (aarch64), 2 sockets × 80 cores, max 2.9 GHz |
+| RAM | 502 GB |
+| OS | Huawei Cloud EulerOS 2.0 (aarch64), glibc 2.34 |
+| Python | 3.9.9 |
+| Libraries | gmpy2 2.2.2, fpylll 0.6.4 (fplll), sympy 1.14.0 |
+| Execution | single process, single thread — each attack instance is subprocess-isolated but runs sequentially; timings are not parallelized and are directly comparable / reproducible on similar hardware |
+| Network | none (offline host) |
 
 | Attack | Case | Result |
 |---|---|---|
