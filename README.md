@@ -21,8 +21,8 @@
 This is a working laboratory for **classical cryptanalytic attacks on RSA**, built around three goals:
 
 1. **Reproduction** — attack methods whose theory is mature but whose reference code is not public (e.g. the full-constraint Heninger–Shacham, Ernst et al. partial key exposure) are re-implemented from the papers and their bounds verified empirically.
-2. **No-SageMath dependency** — every attack runs in pure Python (`fpylll` + `gmpy2` + `sympy`). This is the key differentiator: tools like RsaCtfTool delegate their entire Coppersmith family to Sage scripts and silently fail on machines without Sage — on our no-Sage, no-internet HPC host they are a menu of names, while these implementations run and succeed.
-3. **Benchmarks, not anecdotes** — every attack ships with a subprocess-isolated benchmark grid (fixed seeds, generate → attack → verify p·q = N) and, where a comparable baseline exists, a head-to-head comparison on identical cases.
+2. **No-SageMath dependency** — every attack runs in pure Python (`fpylll` + `gmpy2` + `sympy`), making them portable to no-Sage, no-internet HPC environments where Sage-script-based tools cannot run.
+3. **Benchmarks, not anecdotes** — every attack ships with a subprocess-isolated benchmark grid (fixed seeds, generate → attack → verify p·q = N).
 
 ## Attacks implemented
 
@@ -61,9 +61,6 @@ python3 bench/bench_bd.py
 python3 bench/bench_hs.py
 python3 bench/bench_pke.py
 python3 bench/bench_roca.py
-
-# head-to-head vs RsaCtfTool (same cases, same machine)
-python3 bench/bench_vs_rsactftool.py
 ```
 
 ## Benchmark highlights
@@ -81,7 +78,6 @@ python3 bench/bench_vs_rsactftool.py
 | PKE (LSB) | 512-bit, e=65537, 50% leak | 3/3, 133 s median (shallow k-prefilter) |
 | ROCA | 512-bit Infineon prime | 5/5, a-enum 8–33 rounds |
 | ROCA | 1024-bit Infineon prime | 3/3, 91 s median |
-| vs RsaCtfTool | known-p-highbits / d-LSB cases | **ours 9/9, baseline 0/9 (Sage-blocked)**; wiener-level attacks tie |
 
 Two structural observations from the data: runtime scales with **lattice dimension, not modulus size** (1024-bit ≈ 256-bit cost at equal m), and approaching theoretical boundaries costs lattice-dimension growth, not per-N work.
 
@@ -90,7 +86,7 @@ Two structural observations from the data: runtime scales with **lattice dimensi
 ```
 attacks/    # 9 attack modules (7 fully working + 2 documented negative results),
             # self-contained, each with self-test
-bench/      # 10 benchmark grids + results (JSON) + RsaCtfTool comparison
+bench/      # 10 benchmark grids + results (JSON)
 docs/       # survey (2026 "RSA broken" rumor analysis), experiment log
 archive/    # 2023 CTF-era notebooks (kept for reference)
 ```

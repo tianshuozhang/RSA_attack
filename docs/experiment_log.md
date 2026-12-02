@@ -215,3 +215,12 @@
 2. Ernst 三变量格（从已验证的 w 恢复出发）
 3. SageMath 装机后的 RsaCtfTool 全量对标
 4. 2048-bit ROCA（M≈2^535，参数化已就绪）
+
+## 2026-12-02: RsaCtfTool + Sage 完整对标 — 环境不可行结论
+
+尝试在 NCS 上安装 SageMath 以完成 RsaCtfTool 全量（含 Coppersmith 族）对标：
+- 内部镜像 conda-forge 渠道路径 301/302 重定向到华为内网登录页（`login.huawei.com`）——**conda-forge 在内部镜像不可用**，仅 pypi 镜像可用
+- SageMath 的现实安装途径只有 conda-forge（源码编译需数小时且依赖同样无源）
+- **结论：Sage 版完整对标在本环境不可搭建**（除非人工从外网搬运完整 conda 依赖树，不现实）
+
+按用户决定：README 不再以 baseline 对标为卖点。`bench/bench_vs_rsactftool.py` 与 `bench_vs_base_results.json`（无 Sage 环境下的真实实测数据：我方 9/9 vs baseline 0/9 Sage-blocked）保留在仓库作为附录数据，供有 Sage 环境的读者复跑参考。

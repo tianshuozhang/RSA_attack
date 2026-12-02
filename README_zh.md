@@ -21,8 +21,8 @@
 本项目是一个 **RSA 经典密码分析攻击**的工作实验室，围绕三个目标：
 
 1. **复现** —— 理论成熟但缺乏公开参考代码的攻击方法（如完整约束的 Heninger–Shacham、Ernst 等人的部分密钥暴露），从论文出发重新实现，并用实验验证理论边界。
-2. **零 SageMath 依赖** —— 每个攻击都是纯 Python（`fpylll` + `gmpy2` + `sympy`）。这是与现有工具的核心差异：RsaCtfTool 等工具的整个 Coppersmith 攻击族都委托给 Sage 脚本，在无 Sage 机器上静默失效——在我们的无 Sage、无外网 HPC 服务器上它们只是一份攻击名目清单，而本项目的实现能真正跑通并成功。
-3. **Benchmark 而非轶事** —— 每个攻击附带子进程隔离的 benchmark 网格（固定种子，生成 → 攻击 → 验证 p·q = N），存在可比 baseline 时做同用例同机器的正面对标。
+2. **零 SageMath 依赖** —— 每个攻击都是纯 Python（`fpylll` + `gmpy2` + `sympy`），可移植到无 Sage、无外网的 HPC 环境（Sage 脚本类工具无法运行的环境）。
+3. **Benchmark 而非轶事** —— 每个攻击附带子进程隔离的 benchmark 网格（固定种子，生成 → 攻击 → 验证 p·q = N）。
 
 ## 已实现的攻击
 
@@ -61,9 +61,6 @@ python3 bench/bench_bd.py
 python3 bench/bench_hs.py
 python3 bench/bench_pke.py
 python3 bench/bench_roca.py
-
-# 与 RsaCtfTool 正面对标（同用例、同机器）
-python3 bench/bench_vs_rsactftool.py
 ```
 
 ## Benchmark 亮点
@@ -81,7 +78,6 @@ python3 bench/bench_vs_rsactftool.py
 | PKE（LSB） | 512-bit，e=65537，50% 泄露 | 3/3，中位 133 s（浅层 k 预筛） |
 | ROCA | 512-bit Infineon 素数 | 5/5，a 枚举 8–33 轮 |
 | ROCA | 1024-bit Infineon 素数 | 3/3，中位 91 s |
-| vs RsaCtfTool | 已知 p 高位 / d 低位场景 | **我方 9/9，baseline 0/9（被 Sage 阻断）**；wiener 级攻击打平 |
 
 数据中的两个结构性观察：耗时随**格维度**增长而非模数大小（同 m 下 1024-bit ≈ 256-bit），逼近理论边界的代价是格维度增长而非按 N 的规模。
 
@@ -90,7 +86,7 @@ python3 bench/bench_vs_rsactftool.py
 ```
 attacks/    # 9 个攻击模块（7 个完整可用 + 2 个带根因分析的负结果记录），
             # 自包含，各带自测
-bench/      # 10 套 benchmark 网格 + 结果（JSON）+ RsaCtfTool 对标
+bench/      # 10 套 benchmark 网格 + 结果（JSON）
 docs/       # 调研报告（2026 "RSA 被攻破"传闻分析）、实验日志
 archive/    # 2023 年密码大赛旧内容（仅存档）
 ```
