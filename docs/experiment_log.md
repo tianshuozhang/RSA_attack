@@ -181,3 +181,37 @@
 | 50% | 理论可行（真解存活已验证）但纯 Python 吞吐不足（状态峰值 25M，分钟/步） | — |
 
 **剩余障碍是工程而非算法**：状态需 numpy 数组化（uint64 列存储 + 向量化导出位）预计提速 100×，之后 50% 乃至论文 0.27% 场景可达。留作后续。
+
+---
+
+# 项目收官总结（2026-12-02）
+
+## 交付物清单
+
+**9 个攻击模块**（attacks/）:
+| 模块 | 类型 | 状态 |
+|---|---|---|
+| coppersmith_high_bits.py | 已知 p 高位 | ✅ 完整可用 |
+| boneh_durfee.py | 小 d（Herrmann–May） | ✅ 完整可用 |
+| heninger_shacham.py | 比特恢复（双约束） | ✅ 完整可用 |
+| heninger_shacham_carry.py | 比特恢复（进位链/导出位） | ✅ 算法验证（60% 泄露内完整可用） |
+| heninger_shacham_full.py | 朴素完整版 | ⚠️ 负结果文档 |
+| partial_key_exposure.py | d 的 MSB/LSB | ✅ 完整可用 |
+| ernst.py | Ernst 研究（含 w 恢复） | ✅ 部分实现 + 分析 |
+| roca.py | ROCA 512-bit | ✅ 完整可用 |
+| roca2.py | ROCA 1024-bit | ✅ 完整可用 |
+
+**10 套 benchmark**（bench/）+ RsaCtfTool baseline 对标 + 调研报告 + 双语 README + MIT License。
+
+## 跨攻击的三大可复用发现（本仓库最有长期价值的部分）
+
+1. **首一化坑**: Coppersmith 泛化 f=[A,Y] 必须首一化（f'=x+A·Y⁻¹ mod N），否则行列式界退化到 Y³<N。ROCA 与 PKE 两个独立实现先后踩中同一条规律。
+2. **成对未知数半失效**: e·d ≡ 1+K·S 型约束（S 偶）在逐位展开中对 (d,K) 成对自由度净 +1——朴素联立必爆炸。正确解法是导出位（进位链），已验证。
+3. **LLL 启发式与理论界的差距是真实的**: 50% p 泄露（Coppersmith）、1024-bit ROCA 的 X-slack、BD 的 delta=0.27 需 (6,3)——三个独立场景都实测到"理论可行但 LLL 实际不达界"，m 增大是通用补偿手段。
+
+## 后续工作（按价值排序）
+
+1. HS 进位链的 numpy 向量化（预计 100×，通向论文 0.27% 声明）
+2. Ernst 三变量格（从已验证的 w 恢复出发）
+3. SageMath 装机后的 RsaCtfTool 全量对标
+4. 2048-bit ROCA（M≈2^535，参数化已就绪）
